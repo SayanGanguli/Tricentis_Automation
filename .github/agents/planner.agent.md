@@ -1,4 +1,3 @@
-
 ---
 name: Planner
 description: Analyze verified application behavior and create scenario-wise test plans

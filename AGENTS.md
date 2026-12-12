@@ -15,7 +15,7 @@ All agents must follow these instructions along with their agent definition and 
 - **Automation Framework:** Playwright
 - **Programming Language:** TypeScript
 - **Architecture:** Page Object Model (POM)
-- **Supported Browsers:** Chromium, Firefox, WebKit
+- **Supported Browsers:** Chromium, Firefox
 
 ## 3. Agent Architecture
 
@@ -125,7 +125,7 @@ Copilot custom agents support this workflow:
 
 **Planner → Generator → Implementor → Playwright Test Execution → Reporter → Healer → Revalidation**
 
-Agent coordination is performed through the Copilot custom-agent workflow, not through application code. Playwright Test remains the primary test execution framework. The custom MCP server exposes framework-specific capabilities; Playwright MCP, if configured, is a separate integration.
+Agent coordination is performed through the Copilot custom-agent workflow, not through application code. Playwright Test remains the primary test execution framework. Playwright MCP is used for Playwright browser and test operations; this project does not use a custom MCP server.
 
 ### 4.1 Workflow Responsibilities
 
@@ -169,8 +169,15 @@ Never classify an issue as Healed without successful revalidation.
 - Maintain each custom agent definition in `.github/agents/` as a Markdown file with valid YAML frontmatter.
 - Keep shared repository rules here and in `.github/copilot-instructions.md`; keep role-specific responsibilities in the relevant agent definition.
 - Keep scenario-specific requirements in approved test plans and avoid duplicating them across agent definitions.
-- MCP prompt templates, when implemented, belong to `mcp-server/prompts/`; they are not agent definitions.
 - Do not create `.agent.ts` files or modify approved agent instructions without authorization.
+
+### 5.2 Scenario Prompt Storage
+
+- Every agent must keep its scenario-specific prompt in `prompts/{agent}/{scenario}.md`.
+- Use the lowercase agent role directories: `prompts/planner/`, `prompts/generator/`, `prompts/implementor/`, `prompts/reporter/`, and `prompts/healer/`.
+- Use a scenario-specific filename with a lowercase, hyphen-separated name, for example `prompts/planner/login.md` or `prompts/generator/login.md`.
+- Agent definitions must remain in `.github/agents/`; scenario prompts are workflow artifacts and are not agent definitions.
+- Repository automation must use Playwright MCP and Playwright Test; scenario prompts must not depend on a custom MCP server.
 
 ## 6. Common Engineering Standards
 
