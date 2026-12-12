@@ -27,7 +27,8 @@ export default defineConfig({
 
   use: {
     baseURL: process.env.BASE_URL || "https://demowebshop.tricentis.com",
-    headless: process.env.HEADLESS !== "false",
+    headless: process.env.HEADLESS === "true" || !!process.env.CI,
+    viewport: null,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     video: "retain-on-failure",
@@ -37,11 +38,19 @@ export default defineConfig({
   projects: [
     {
       name: "Chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: null,
+        launchOptions: { args: ["--start-maximized"] },
+      },
     },
     {
       name: "Firefox",
-      use: { ...devices["Desktop Firefox"] },
+      use: {
+        ...devices["Desktop Firefox"],
+        viewport: null,
+        launchOptions: { args: ["-kiosk"] },
+      },
     },
     {
       name: "WebKit",

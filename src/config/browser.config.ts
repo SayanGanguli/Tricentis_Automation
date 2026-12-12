@@ -1,4 +1,4 @@
 export const browserConfig = {
-  headless: true,
+  headless: process.env.HEADLESS === "true" || !!process.env.CI,
   timeout: 30_000,
 };
