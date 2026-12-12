@@ -92,7 +92,7 @@ Follow:
 
 ### E. Coding Standards
 
-- Every executable code statement or meaningful logical operation must have an explanatory comment.
+- Add concise comments only when they clarify non-obvious logic.
 - Use consistent naming conventions.
 - Use strict TypeScript.
 - Avoid duplicate methods.

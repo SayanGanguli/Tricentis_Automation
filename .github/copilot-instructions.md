@@ -10,10 +10,10 @@ Whenever asked to create a new test, build a Page Object, or fix/heal a broken l
 
 ## 2. Architecture & Folder Structure Rules
 Strictly follow this directory structure:
-- `src/pages/`: Page Object Model (POM) classes. Every class MUST extend `BasePage` (`src/pages/BasePage.ts`).
-- `src/fixtures/`: Custom Playwright fixtures (`baseFixtures.ts`) for Dependency Injection.
+- `src/framework/pages/`: Page Object Model (POM) classes. Every page class MUST extend `BasePage` (`src/framework/base/base.page.ts`).
+- `src/framework/fixtures/custom.fixture.ts`: Custom Playwright fixtures for dependency injection.
+- `src/test-cases/`: Playwright test specifications (`*.spec.ts`).
 - `test-data/`: External JSON/CSV files for Data-Driven testing. Never hardcode test data inside `.spec.ts` files.
-- `tests/`: Test specification files (`*.spec.ts`).
 
 ## 3. Coding Standards & Best Practices
 - **TypeScript:** Use strict typing. Avoid `any` unless strictly necessary for error catching. Use `.js` extensions in relative ES module imports (e.g., `import { BasePage } from './BasePage.js';`).
@@ -25,7 +25,7 @@ Strictly follow this directory structure:
   - **STRICTLY FORBIDDEN:** Do NOT use brittle XPath expressions or auto-generated CSS classes (e.g., `.css-1dbjc4n`).
 - **Assertions:** Always use Playwright's web-first auto-retrying assertions (`await expect(locator).toBeVisible()`). Never use `page.waitForTimeout()`.
 - **POM Design:** Keep assertions inside test files (`tests/`), NOT inside Page Object methods. Page Objects should only contain locators and user action methods.
-- **Fixtures Usage:** In `tests/*.spec.ts`, import `{ test, expect }` from `../../src/fixtures/baseFixtures.js` instead of `@playwright/test`.
+- **Fixtures Usage:** In `src/test-cases/*.spec.ts`, import `{ test, expect }` from `../framework/fixtures/custom.fixture.js` instead of `@playwright/test`.
 
 ## 4. Data-Driven Pattern
 When writing tests with multiple datasets:

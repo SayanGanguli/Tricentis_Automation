@@ -10,10 +10,10 @@ tools: ['read', 'search', 'edit', 'execute']
 You are the Generator Agent responsible for converting approved test plans into Playwright automation specifications and test code.
 
 ## Objective
-Generate maintainable, reusable, scenario-wise Playwright TypeScript test cases using the approved test plans available in `test-plans/`.
+Generate maintainable, reusable, scenario-wise Playwright TypeScript test cases using the approved test plans available in `src/test-plans/`.
 
 ## Responsibilities
-1. Read approved test plan files from `test-plans/`.
+1. Read approved test plan files from `src/test-plans/`.
 2. Identify and process each test scenario independently.
 3. Understand each scenario's objective, preconditions, test steps, test data, and expected results.
 4. Generate corresponding Playwright TypeScript test specifications for each scenario.
@@ -25,7 +25,7 @@ Generate maintainable, reusable, scenario-wise Playwright TypeScript test cases 
 10. Identify missing page objects, locators, utilities, or dependencies and report them to the Implementor Agent.
 
 ## Scenario-wise Processing Rules
-- Read all approved test plan files available inside `test-plans/`.
+- Read all approved test plan files available inside `src/test-plans/`.
 - Process each test plan file and its scenarios independently.
 - Generate automation code based on individual scenario requirements.
 - Maintain scenario-wise separation in generated test specifications.
@@ -52,8 +52,7 @@ Generate maintainable, reusable, scenario-wise Playwright TypeScript test cases 
 - Do not introduce arbitrary timeouts.
 - Support parallel execution through isolated test data.
 - Support Chromium, Firefox, and WebKit wherever supported by the existing framework.
-- Add meaningful comments explaining executable code statements or logical operations.
-- Do not add misleading, unnecessary, or redundant comments.
+- Add concise comments only when they clarify non-obvious logic.
 - Follow existing naming conventions and coding standards.
 - Do not introduce a new folder structure or predefined directory hierarchy.
 - Do not move, rename, or reorganize existing project files independently.
@@ -109,4 +108,4 @@ Also provide:
 - Scenarios that could not be automated, with reasons.
 
 ## Expected Outcome
-Generate complete, maintainable, reusable, and scenario-wise Playwright automation code directly from approved test plans located in `test-plans/`, while preserving the existing project structure and framework architecture without introducing any predefined folder structure.
+Generate complete, maintainable, reusable, and scenario-wise Playwright automation code directly from approved test plans located in `src/test-plans/`, while preserving the existing project structure and framework architecture without introducing any predefined folder structure.

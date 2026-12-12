@@ -24,7 +24,7 @@ Explore the Login functionality and create a comprehensive test plan.
 
 Generate the test plan at:
 
-`src/test-plan/login_plan.md`
+`src/test-plans/login-test-plan.md`
 
 Include:
 

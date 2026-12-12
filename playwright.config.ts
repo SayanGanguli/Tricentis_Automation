@@ -1,33 +1,51 @@
-import { defineConfig, devices } from '@playwright/test';
-import dotenv from 'dotenv';
+import { defineConfig, devices } from "@playwright/test";
+import dotenv from "dotenv";
 
+// Load environment variables from the .env file.
 dotenv.config();
 
 export default defineConfig({
-  testDir: './tests',
+  // Test file location.
+  testDir: "./src/test-cases",
+
+  // Connect the global setup and teardown files.
+  globalSetup: "./src/setup/global.setup.ts",
+  globalTeardown: "./src/setup/global.teardown.ts",
+
+  // Parallel execution settings.
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 4 : undefined,
-  
-  // HTML রিপোর্টের পাশাপাশি MCP এজেন্টের জন্য JSON রিপোর্ট জেনারেট করা
+  retries: process.env.CI ? 2 : Number(process.env.RETRIES || 1),
+  workers: process.env.CI ? 4 : Number(process.env.WORKERS || 3),
+
+  // Generate list, HTML, and JSON reports for test diagnostics.
   reporter: [
-    ['html', { open: 'never' }],
-    ['json', { outputFile: 'test-results/results.json' }]
+    ["list"],
+    ["html", { outputFolder: "playwright-report", open: "never" }],
+    ["json", { outputFile: "test-results/results.json" }],
   ],
 
   use: {
-    baseURL: process.env.BASE_URL || 'https://tricentis.com',
-    trace: 'on-first-retry',
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    baseURL: process.env.BASE_URL || "https://demowebshop.tricentis.com",
+    headless: process.env.HEADLESS !== "false",
+    trace: "on-first-retry",
+    screenshot: "only-on-failure",
+    video: "retain-on-failure",
   },
 
+  // Cross-browser testing configuration.
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: "Chromium",
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "Firefox",
+      use: { ...devices["Desktop Firefox"] },
+    },
+    {
+      name: "WebKit",
+      use: { ...devices["Desktop Safari"] },
     },
   ],
 });
-

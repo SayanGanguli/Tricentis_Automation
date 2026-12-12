@@ -5,6 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
+    "test": "playwright test",
     "lint": "eslint .",
     "format": "prettier --write ."
   },

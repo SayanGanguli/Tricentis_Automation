@@ -17,7 +17,7 @@ Analyze the application and create detailed, scenario-wise test plans. Do not ge
 
 - Analyze the application and identify testable business scenarios.
 - Cover positive, negative, boundary, and validation scenarios.
-- Create independent test plans for each scenario and save them in `test-plans/`, for example `login_test_plan.md` and `registration_test_plan.md`.
+- Create independent test plans for each scenario and save them in `src/test-plans/`, using lowercase kebab-case names such as `login-test-plan.md` and `registration-test-plan.md`.
 - Define preconditions, test steps, test data, and expected results.
 - Identify authentication and test-data isolation requirements.
 - Identify dependencies and parallel execution opportunities.
@@ -52,7 +52,7 @@ Analyze the application and create detailed, scenario-wise test plans. Do not ge
 
 ## Output Guidelines
 
-- Generate test plans in clean Markdown format in `test-plans/`.
+- Generate test plans in clean Markdown format in `src/test-plans/`.
 - Use proper headings (`#`, `##`, `###`).
 - Use bold formatting (`**text**`) for field labels.
 - Use bullet points (`-`) for lists.
