@@ -16,7 +16,7 @@ Build and maintain an enterprise-level Playwright + TypeScript automation framew
 - Playwright
 - TypeScript
 - Node.js
-- Custom MCP
+- Playwright MCP
 - GitHub Copilot (only where a free entitlement is available)
 - Prettier
 - ESLint
@@ -49,7 +49,7 @@ Implement and maintain the following page object responsibilities wherever requi
 - RegistrationPage: Registration functionality.
 - HomePage: Home page interactions.
 - ProductPage: Product-related interactions.
-- CartPage: Shopping cart interactions.
+- Follow the same conventions and architecture as the existing page objects.
 
 Mandatory rules:
 - Follow the existing Page Object Model architecture.
@@ -60,7 +60,7 @@ Mandatory rules:
 - Do not invent application locators.
 - Ensure page objects are reusable across scenarios.
 
-### C. Locator Strategy
+### C. Locator Strategy (Mandatory)
 
 The existing locator helper file must be used as the central reference for locator strategies.
 
@@ -71,20 +71,20 @@ Responsibilities:
 1. Read and understand the existing `locator.helper.ts` implementation before creating or modifying locators.
 2. Use the existing locator helper methods wherever applicable.
 3. Follow the locator priority and strategy defined in `locator.helper.ts`.
-4. Prefer accessible and stable locators such as:
+4. Update `src/framework/helpers/locator.helper.ts` as a single file for all page objects needed for new locators, but do not duplicate existing locators.
+5. Prefer accessible and stable locators such as:
    - getByRole()
    - getByLabel()
    - getByPlaceholder()
    - getByText() where appropriate.
    - getByTestId()
-5. Avoid fragile XPath and complex CSS selectors unless required and justified.
-6. Avoid duplicating locator logic across page objects.
-7. Keep locator creation and resolution consistent with the existing framework.
-8. If a required locator strategy is missing, propose an enhancement to `locator.helper.ts`.
-9. Do not independently replace or redesign the existing locator helper.
-10. Never guess application-specific locators.
-11. Validate locators against the actual application before integration.
-12. Report missing or ambiguous locators to the appropriate agent.
+6. Avoid fragile XPath and complex CSS selectors unless required and justified.
+7. Avoid duplicating locator logic across page objects.
+8. Keep locator creation and resolution consistent with the existing framework.
+9. If a required locator strategy is missing, propose an enhancement to `locator.helper.ts`.
+10. Do not independently replace or redesign the existing locator helper.
+11. Never guess application-specific locators.
+12. Validate locators against the actual application before integration.
 
 ### D. OOP Principles
 
@@ -110,6 +110,13 @@ Follow:
 - Follow existing project conventions.
 - Avoid unnecessary code modifications.
 
+### Test Case Organization
+
+- Keep `src/test-cases/*.spec.ts` focused on test definitions and scenario assertions.
+- Put reusable functions, types, data loading, and shared constants in their appropriate framework page files. Never create standalone helper files for page-specific behavior.
+- Keep scenario inputs in `test-data/`; do not hardcode test data in test specifications.
+- Preserve data-driven test generation where required by the approved plan.
+
 ### F. Fixtures and Configuration
 
 Implement and maintain:
@@ -125,20 +132,17 @@ Implement and maintain:
 
 Reuse existing fixtures and configurations instead of creating duplicates.
 
-### G. Custom MCP
+### Browser Execution
 
-Implement a custom MCP integration with clearly defined tools and responsibilities.
+- Execute scenario tests using the configured Chromium project only, unless the approved task explicitly requires another browser.
+- Preserve the configured maximized Chrome window behavior.
+- Use the repository Playwright configuration; do not create temporary configurations or override the viewport to work around configuration errors.
 
-MCP tools must:
-- Expose only approved framework operations.
-- Validate tool inputs.
-- Return structured outputs.
-- Maintain execution logs.
-- Prevent unauthorized file modifications.
-- Never expose environment secrets.
-- Require explicit approval for destructive operations.
-- Follow existing project architecture.
-- Avoid unnecessary dependencies.
+### G. Playwright MCP
+
+- Use Playwright MCP for supported browser inspection and operations when available.
+- Use Playwright Test for repository test execution.
+- Do not create or maintain a custom MCP server for this project.
 
 ### H. Code Quality
 

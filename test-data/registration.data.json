@@ -1,6 +1,11 @@
 {
   "registration": {
-    "emailDomain": "yopmail.com",
+    "emailDomain": "example.com",
+    "validationRegistration": {
+      "firstName": "Validation",
+      "lastName": "Test",
+      "password": "Validation123!"
+    },
     "validRegistrations": [
       {
         "firstName": "Copilot",
@@ -50,8 +55,12 @@
     ],
     "passwordMismatch": {
       "password": "Match123!",
-      "confirmPassword": "Different123!"
+      "confirmPassword": "Different123!",
+      "expectedMessage": "The password and confirmation password do not match."
     },
+    "passwordFillCharacter": "A",
+    "passwordMinLengthMessage": "The password should have at least 6 characters.",
+    "emailFormatMessage": "Wrong email",
     "duplicateEmail": {
       "firstName": "Duplicate",
       "lastName": "Test",

@@ -41,6 +41,7 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
         viewport: null,
+        deviceScaleFactor: undefined,
         launchOptions: { args: ["--start-maximized"] },
       },
     },
