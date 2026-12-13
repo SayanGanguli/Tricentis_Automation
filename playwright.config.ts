@@ -20,9 +20,8 @@ export default defineConfig({
 
   // Generate list, HTML, and JSON reports for test diagnostics.
   reporter: [
-    ["list"],
-    ["html", { outputFolder: "playwright-report", open: "never" }],
-    ["json", { outputFile: "test-results/results.json" }],
+    ['list'],
+    ['html', { outputFolder: 'reports/html', open: 'never' }],
   ],
 
   use: {
