@@ -1,0 +1,9 @@
+{
+  "registration": {
+    "emailDomain": "example.com",
+    "firstName": "Copilot",
+    "lastName": "Test",
+    "password": "Test123!",
+    "gender": "Female"
+  }
+}
