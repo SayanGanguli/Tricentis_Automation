@@ -1,70 +1,9 @@
 {
   "registration": {
     "emailDomain": "example.com",
-    "validationRegistration": {
-      "firstName": "Validation",
-      "lastName": "Test",
-      "password": "Validation123!"
-    },
-    "validRegistrations": [
-      {
-        "firstName": "Copilot",
-        "lastName": "Test",
-        "password": "Test123!",
-        "gender": "Female"
-      }
-    ],
-    "genderVariants": [
-      {
-        "firstName": "Male",
-        "lastName": "Variant",
-        "password": "Gender123!",
-        "gender": "Male"
-      },
-      {
-        "firstName": "Female",
-        "lastName": "Variant",
-        "password": "Gender123!",
-        "gender": "Female"
-      }
-    ],
-    "genderUnselected": {
-      "firstName": "Gender",
-      "lastName": "Optional",
-      "password": "Optional123!"
-    },
-    "passwordLengthBoundaries": [
-      { "length": 5 },
-      { "length": 6 },
-      { "length": 999 },
-      { "length": 1000 }
-    ],
-    "emptyForm": {},
-    "missingRequiredField": [
-      { "field": "FirstName", "expectedMessage": "First name is required." },
-      { "field": "LastName", "expectedMessage": "Last name is required." },
-      { "field": "Email", "expectedMessage": "Email is required." },
-      { "field": "Password", "expectedMessage": "Password is required." },
-      { "field": "ConfirmPassword", "expectedMessage": "Password is required." }
-    ],
-    "invalidEmails": [
-      "invalid",
-      "missing-domain@",
-      "missing-at-sign.example",
-      "spaces in@email.example"
-    ],
-    "passwordMismatch": {
-      "password": "Match123!",
-      "confirmPassword": "Different123!",
-      "expectedMessage": "The password and confirmation password do not match."
-    },
-    "passwordFillCharacter": "A",
-    "passwordMinLengthMessage": "The password should have at least 6 characters.",
-    "emailFormatMessage": "Wrong email",
-    "duplicateEmail": {
-      "firstName": "Duplicate",
-      "lastName": "Test",
-      "password": "Duplicate123!"
-    }
+    "firstName": "Copilot",
+    "lastName": "Test",
+    "password": "Test123!",
+    "gender": "Female"
   }
 }

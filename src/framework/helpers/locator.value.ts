@@ -15,7 +15,6 @@ function locator(
 }
 
 export const RegistrationPageLocators = {
-  body: locator('selector', 'body'),
   genderMale: locator('role', 'radio', { name: 'Male', exact: true }),
   genderFemale: locator('role', 'radio', { name: 'Female', exact: true }),
   firstName: locator('label', 'First name:'),
@@ -24,7 +23,6 @@ export const RegistrationPageLocators = {
   password: locator('label', 'Password:', { exact: true }),
   confirmPassword: locator('label', 'Confirm password:'),
   registerButton: locator('role', 'button', { name: 'Register', exact: true }),
-  pageHeading: locator('role', 'heading', { name: 'Register', level: 1 }),
   completedHeading: locator('text', 'Your registration completed', { exact: true }),
   logoutLink: locator('role', 'link', { name: 'Log out', exact: true }),
 } satisfies Record<string, RegistrationLocator>;

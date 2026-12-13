@@ -4,7 +4,7 @@ import prettierConfig from 'eslint-config-prettier';
 
 export default [
   {
-    ignores: ['node_modules/**', 'playwright-report/**', 'test-results/**'],
+    ignores: ['node_modules/**', 'test-result/**', '.playwright-mcp/**'],
   },
   {
     files: ['**/*.ts'],

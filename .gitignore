@@ -1,9 +1,25 @@
-node_modules/
+# Dependencies and build output
+/node_modules/
 /dist/
+/coverage/
+*.tsbuildinfo
+
+# Local environment and credentials
 /.env
 /.env.*
 !/.env.example
-/test-results/
-/playwright-report/
+
+# Playwright and generated reports/artifacts
+/test-result/
+/.playwright-mcp/
 /playwright/.cache/
 /playwright/.auth/
+
+# Temporary and operating-system files
+*.tmp
+*.temp
+*.log
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

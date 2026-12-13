@@ -10,15 +10,8 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "outDir": "./dist",
-    "rootDir": ".",
-    "baseUrl": ".",
-    "paths": {
-      "@framework/*": ["src/framework/*"],
-      "@config/*": ["src/config/*"],
-      "@utils/*": ["src/utils/*"],
-      "@test-data/*": ["test-data/*"]
-    }
+    "rootDir": "."
   },
-  "include": ["src/**/*.ts", "mcp-server/src/**/*.ts", "playwright.config.ts"],
-  "exclude": ["node_modules", "dist", "playwright-report", "test-results"]
+  "include": ["src/**/*.ts", "playwright.config.ts"],
+  "exclude": ["node_modules", "dist", "test-result"]
 }
