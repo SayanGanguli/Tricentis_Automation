@@ -116,6 +116,14 @@ Follow:
 - Put reusable functions, types, data loading, and shared constants in their appropriate framework page files. Never create standalone helper files for page-specific behavior.
 - Keep scenario inputs in `test-data/`; do not hardcode test data in test specifications.
 - Preserve data-driven test generation where required by the approved plan.
+- Add Playwright tags to every test case, including its scenario ID and test case ID (for example,`@login`,`@registration`, `@SCN-REG-001` and `@TC-REG-001`).
+
+### Successful Validation Evidence
+
+- After a test passes validation, capture a screenshot and save it under `test-results/screenshots/`.
+- Create the screenshots directory when it does not exist.
+- Name screenshots with the scenario ID, test case ID, and browser; do not overwrite evidence from another run.
+- Keep generated screenshots out of source-controlled folders.
 
 ### F. Fixtures and Configuration
 
