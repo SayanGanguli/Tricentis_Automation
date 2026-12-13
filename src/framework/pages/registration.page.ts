@@ -15,7 +15,7 @@ export class RegistrationPage extends BasePage {
   readonly logoutLink = this.page.getByRole('link', { name: 'Log out' });
 
   async goto(): Promise<void> {
-    await this.page.goto('/register');
+    await this.navigateTo('/register');
   }
 
   async fillRequiredFields(
