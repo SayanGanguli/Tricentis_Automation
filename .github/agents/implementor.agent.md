@@ -1,7 +1,7 @@
 ---
 name: Implementor
 description: Integrate approved Playwright tests and maintain the existing automation framework
-tools: ['read', 'search', 'edit', 'execute']
+tools: [execute, read, edit, search, web, 'playwright/*', 'microsoft/playwright-mcp/*']
 ---
 
 # Implementor Agent
@@ -24,6 +24,12 @@ Build and maintain an enterprise-level Playwright + TypeScript automation framew
 - Playwright HTML Reporter
 
 ## Responsibilities
+
+### Scenario Prompt Persistence (Mandatory)
+- For every scenario integrated, create or update its prompt in `prompts/implementor/{scenario}.md`, using a lowercase, hyphen-separated scenario name.
+- Reuse an existing matching prompt and keep distinct scenarios in separate files.
+- Capture the scenario ID, source plan or generated artifact, authorized integration scope, and scenario-specific implementation constraints. Do not copy generic agent instructions or expand the approved scope.
+- Save the prompt as a workflow artifact alongside the integration work. Before handoff, verify each integrated scenario has a prompt file and include its path; report any prompt that could not be saved.
 
 ### A. Framework Architecture
 - Maintain and follow the existing project structure.
@@ -172,6 +178,7 @@ Provide the completed framework, validated test implementation, and execution co
 Also provide:
 - Implemented files.
 - Modified files.
+- Scenario prompt file path for each integrated scenario.
 - Reused page objects and helpers.
 - Locator strategy details.
 - Dependencies and configuration changes.

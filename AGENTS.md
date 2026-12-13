@@ -19,7 +19,7 @@ All agents must follow these instructions along with their agent definition and 
 
 ## 3. Agent Architecture
 
-The framework uses five GitHub Copilot custom agents defined in `.github/agents/`. Copilot custom agents coordinate agent work; there are no TypeScript agent classes or runtime agent orchestrator. Do not create `.agent.ts` files.
+The framework uses five GitHub Copilot custom agents defined in `.github/agents/`. Copilot custom agents coordinate agent work; there are no TypeScript agent classes or runtime agent orchestrator. Do not create `.agent.ts` files. 
 
 ### 3.1 Planner Agent
 
@@ -176,6 +176,10 @@ Never classify an issue as Healed without successful revalidation.
 - Every agent must keep its scenario-specific prompt in `prompts/{agent}/{scenario}.md`.
 - Use the lowercase agent role directories: `prompts/planner/`, `prompts/generator/`, `prompts/implementor/`, `prompts/reporter/`, and `prompts/healer/`.
 - Use a scenario-specific filename with a lowercase, hyphen-separated name, for example `prompts/planner/login.md` or `prompts/generator/login.md`.
+- Follow the same directory convention for all other agents.
+- Never combine multiple scenarios into a single prompt file. 
+- Reuse existing scenario prompt files when updating prompts instead of creating duplicate files. 
+- Keep prompts independent, maintainable, and easy to locate.
 - Agent definitions must remain in `.github/agents/`; scenario prompts are workflow artifacts and are not agent definitions.
 - Repository automation must use Playwright MCP and Playwright Test; scenario prompts must not depend on a custom MCP server.
 

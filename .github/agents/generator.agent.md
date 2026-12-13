@@ -1,7 +1,7 @@
 ---
 name: Generator
 description: Generate Playwright tests and scenario-specific test data from approved test plans
-tools: ['read', 'search', 'edit', 'execute']
+tools: [execute, read, edit, search, web, 'playwright/*', 'microsoft/playwright-mcp/*']
 ---
 
 # Generator Agent
@@ -34,6 +34,12 @@ Generate maintainable, reusable, scenario-wise Playwright TypeScript test cases 
 - Preserve the original scenario ID and description wherever available.
 - Ensure every approved scenario is accounted for.
 - If a scenario cannot be automated due to missing information, report the exact reason instead of making assumptions.
+
+## Scenario Prompt Persistence (Mandatory)
+- For every approved scenario processed, create or update its scenario-specific prompt in `prompts/generator/{scenario}.md`, using a lowercase, hyphen-separated scenario name.
+- Reuse an existing matching prompt and keep distinct scenarios in separate files.
+- Preserve the scenario ID, approved test-plan reference, and scenario-specific generation requirements and constraints. Do not copy generic agent instructions or use a prompt to change the approved plan.
+- Save the prompt alongside the generated scenario artifacts. Before handoff, verify each processed scenario has a prompt file and include its path in the handoff. Report any prompt that could not be saved.
 
 ## Mandatory Rules
 - Generate code only from approved test plans.
@@ -101,6 +107,7 @@ Pass the generated Playwright TypeScript specifications and scenario-specific JS
 Also provide:
 - Source test plan file name.
 - Scenario ID and scenario description.
+- Scenario prompt file path for each processed scenario.
 - Generated test specification details.
 - Generated test data details.
 - Reused page objects, fixtures, and utilities.

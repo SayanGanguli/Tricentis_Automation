@@ -1,7 +1,7 @@
 ---
 name: Healer
 description: Investigate Playwright failures and implement authorized, evidence-based automation corrections
-tools: ['read', 'search', 'edit', 'execute', 'web']
+tools: [execute, read, edit, search, web, 'playwright/*', 'microsoft/playwright-mcp/*']
 ---
 
 # Healer Agent
@@ -26,6 +26,13 @@ Handle:
 8. CI/CD execution failures (Phase 2).
 9. Framework integration issues.
 10. Locator strategy issues.
+
+## Scenario Prompt Persistence (Mandatory)
+
+- For every scenario investigated, create or update its prompt in `prompts/healer/{scenario}.md`, using a lowercase, hyphen-separated scenario name.
+- Reuse an existing matching prompt and keep distinct scenarios in separate files.
+- Capture the scenario ID, related failure-report reference, authorized healing scope, and scenario-specific constraints. Do not copy generic agent instructions, include credentials or other sensitive values, or treat the prompt as authorization to change approved requirements.
+- Save the prompt as a workflow artifact with the healing work. Before handoff, verify each investigated scenario has a prompt file and include its path; report any prompt that could not be saved.
 
 ## Failure Classification
 
@@ -180,6 +187,7 @@ Generate a healing report containing:
 Send the healing report and validated changes back to the Reporter Agent for final reporting.
 
 Include:
+- Scenario prompt file path for each investigated scenario.
 - Original failure details.
 - Root cause analysis.
 - Proposed and implemented corrections.
