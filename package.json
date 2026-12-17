@@ -4,7 +4,11 @@
   "description": "Playwright and TypeScript automation for Tricentis Demo Web Shop",
   "type": "module",
   "scripts": {
-    "test": "playwright test --project=Chrome",
+    "test": "playwright test",
+    "test:login": "playwright test --grep @login",
+    "test:registration": "playwright test --grep @registration",
+    "test:chrome": "playwright test --project=Chrome",
+    "test:firefox": "playwright test --project=Firefox",
     "test:headed": "playwright test --project=Chrome --headed",
     "test:registration": "playwright test --project=Chrome --grep @registration",
     "test:tag": "playwright test --project=Chrome --grep",

@@ -5,7 +5,7 @@
 This repository contains a strict TypeScript and Playwright framework for the
 Demo Web Shop at `https://demowebshop.tricentis.com/`. Use Page Objects,
 external test data, and the repository's fixtures. The configured browser is
-Chrome (Playwright's Chromium engine).
+Chrome (Playwright's Chromium engine) and Firefox.
 
 ## Agent architecture
 
@@ -56,7 +56,7 @@ scenario filenames. Do not create TypeScript agent classes.
   synthetic data for account creation.
 - Do not change approved expected behavior, suppress failures, or expose
   credentials.
-- Keep the execution/reporting scope on Chrome unless explicitly authorized to
+- Keep the execution/reporting scope on Chrome and Firefox unless explicitly authorized to
   change it.
 
 ## Execution evidence
@@ -71,5 +71,5 @@ evidence when healing and re-run affected tests before reporting a correction.
 
 Copy `.env.example` to `.env` and set only the documented variables. Never
 commit `.env`, secrets, dependencies, generated reports, or browser state.
-Install dependencies with `npm ci`; install the Chromium browser with
-`npx playwright install chromium`.
+Install dependencies with `npm ci`; install the browsers with
+`npx playwright install chromium firefox`.

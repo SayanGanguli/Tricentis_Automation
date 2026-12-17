@@ -1,24 +1,12 @@
 import { randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { BasePage } from '../base/base.page.js';
 import { LoginPageLocators as locators } from '../helpers/locator.value.js';
+import { loadLoginData } from '../helpers/test-data.provider.js';
 
-export interface LoginData {
-  invalidEmail: string;
-  incorrectPassword: string;
-  emailDomain: string;
-}
-
-interface LoginDataFile {
-  login: LoginData;
-}
-
-const loginData = JSON.parse(
-  readFileSync(new URL('../../../test-data/login.data.json', import.meta.url), 'utf8'),
-) as LoginDataFile;
+export type { LoginData } from '../helpers/test-data.provider.js';
 
 export class LoginPage extends BasePage {
-  static readonly testData = loginData.login;
+  static readonly testData = loadLoginData();
 
   static uniqueUnregisteredEmail(): string {
     return `login-unregistered-${randomUUID()}@${LoginPage.testData.emailDomain}`;
@@ -46,9 +34,5 @@ export class LoginPage extends BasePage {
     await this.email.fill(email);
     await this.password.fill(password);
     await this.loginButton.click();
-  }
-
-  async captureScreenshot(path: string): Promise<void> {
-    await this.page.screenshot({ path, fullPage: true });
   }
 }

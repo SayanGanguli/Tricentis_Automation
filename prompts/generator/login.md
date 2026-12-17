@@ -19,5 +19,5 @@
   - Incorrect password for a registered synthetic account: `Login was unsuccessful. Please correct the errors and try again.` and `The credentials provided are incorrect`
 - Keep inputs in `test-data/login.data.json`; generate unique unregistered
   email addresses per run. Do not hardcode a registered user's credentials.
-- Keep execution scoped to Chrome and preserve the framework's report/artifact
+- Keep execution scoped to Chrome and Firefox and preserve the framework's report/artifact
   behavior.

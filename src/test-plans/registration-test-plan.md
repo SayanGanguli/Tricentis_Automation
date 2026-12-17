@@ -8,7 +8,7 @@
 - **Objective:** Register a new user with valid registration data and verify
   the application's successful-registration state.
 - **Application URL:** `https://demowebshop.tricentis.com/register`
-- **Browser:** Chrome (Chromium)
+- **Browser:** Chrome (Chromium) and Firefox
 - **Observed form:** The live accessibility snapshot exposes radio options
   Male/Female, labeled First name, Last name, Email, Password, Confirm
   password fields, and a Register button.
@@ -34,11 +34,11 @@
 ## Expected result
 
 The application displays `Your registration completed` and a `Log out` link.
-The Chrome execution of TC-REG-001 verified the successful registration
+The previously recorded Chrome execution of TC-REG-001 verified the successful registration
 result.
 
 ## Execution
 
-- Run only in the Chrome project.
+- Run in both the Chrome and Firefox projects.
 - This scenario creates a persistent synthetic demo account. Each run must use
   a unique generated email.

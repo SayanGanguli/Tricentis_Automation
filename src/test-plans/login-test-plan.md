@@ -4,11 +4,11 @@
 
 - **Scenario ID:** SCN-LOG-001
 - **Application:** Tricentis Demo Web Shop — `https://demowebshop.tricentis.com/login`
-- **Browser:** Chrome (Playwright Chromium), the only configured project.
+- **Browser:** Chrome (Playwright Chromium) and Firefox, both configured projects.
 - **Framework:** `BasePage` exposes navigation and a `LocatorFactory`; locator definitions are maintained in `src/framework/helpers/locator.value.ts`. `RegistrationPage` reads `test-data/registration.data.json` and generates unique synthetic emails. The current fixture exposes `registrationPage`.
 - **Assertions and reporting:** Assertions belong in test cases. The configured reporter records scenario/test-case tags and execution results under `test-result/`.
 - **Login page inspection:** A live page/HTML retrieval showed the page heading “Welcome, Please Sign In!”, a “Returning Customer” section, labeled Email and Password inputs, a “Remember me?” checkbox, “Forgot password?” link, and “Log in” submit control. This was not a Playwright accessibility snapshot.
-- **Validation behavior:** No form submission was performed. Exact validation messages and the post-login destination/state are **Not Verified**. Inspect the live accessibility snapshot and submit each negative input before implementing message-specific assertions; do not invent error copy or locators.
+- **Validation behavior:** Live Playwright MCP inspection verified the malformed-email message `Please enter a valid email address.`, the unregistered-email summary `Login was unsuccessful. Please correct the errors and try again.` with detail `No customer account found`, and the incorrect-password summary with detail `The credentials provided are incorrect`. The post-login URL is not assumed; authenticated state is represented by the visible `Log out` link.
 
 ## Common execution and data rules
 
@@ -54,7 +54,7 @@
   4. Verify the user remains unauthenticated and observe the resulting validation feedback.
 - **Expected Results:**
   - Authentication is not granted; the login form remains available and validation/error feedback is shown.
-  - **Not Verified:** Whether feedback is inline or page-level, and its exact message. Confirm before adding any text-specific assertion.
+  - Verified exact inline message: `Please enter a valid email address.`.
 
 ### Login with an incorrect password
 
@@ -72,7 +72,7 @@
   4. Verify the user remains unauthenticated and observe the resulting error feedback.
 - **Expected Results:**
   - Authentication is rejected; the login form remains available and error feedback is shown.
-  - **Not Verified:** Exact error message and whether it is inline or page-level. Confirm before adding any text-specific assertion.
+  - Verified exact page-level summary/detail: `Login was unsuccessful. Please correct the errors and try again.` and `The credentials provided are incorrect`.
 
 ### Login with an unregistered email address
 
@@ -88,7 +88,7 @@
   4. Verify the user remains unauthenticated and observe the resulting error feedback.
 - **Expected Results:**
   - Authentication is rejected; the login form remains available and error feedback is shown.
-  - **Not Verified:** Exact error message and whether it is inline or page-level. Confirm before adding any text-specific assertion.
+  - Verified exact page-level summary/detail: `Login was unsuccessful. Please correct the errors and try again.` and `No customer account found`.
 
 ## Test-data specification
 
@@ -107,16 +107,16 @@ Reuse `test-data/registration.data.json` to create valid synthetic accounts for 
 - Extend `src/framework/fixtures/custom.fixture.ts` only as needed to expose `LoginPage`; reuse the existing `registrationPage` for account setup without changing its behavior.
 - Add the four tagged cases in `src/test-cases/login.spec.ts`; keep assertions in the test file and use retrying Playwright assertions.
 - Add the non-secret login input data described above in `test-data/login.data.json`.
-- Preserve Chrome-only execution and the configured structured reporting/artifact locations.
+- Preserve Chrome and Firefox execution and the configured structured reporting/artifact locations.
 
 ## Requirement-to-test-case traceability
 
-| Requirement | Test Case |
-| --- | --- |
-| Successful login with valid registered credentials | TC-LOG-001 |
-| Login with an invalid email address | TC-LOG-002 |
-| Login with an incorrect password | TC-LOG-003 |
-| Login with an unregistered email address | TC-LOG-004 |
-| Independently executable cases, isolated test data, and no hardcoded credentials | TC-LOG-001–TC-LOG-004 |
-| Reuse framework architecture and avoid Registration changes | TC-LOG-001, TC-LOG-003 setup; recommended components |
-| Avoid arbitrary waits and brittle locators | All cases; verified accessible locators and web-first assertions |
+| Requirement                                                                      | Test Case                                                        |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Successful login with valid registered credentials                               | TC-LOG-001                                                       |
+| Login with an invalid email address                                              | TC-LOG-002                                                       |
+| Login with an incorrect password                                                 | TC-LOG-003                                                       |
+| Login with an unregistered email address                                         | TC-LOG-004                                                       |
+| Independently executable cases, isolated test data, and no hardcoded credentials | TC-LOG-001–TC-LOG-004                                            |
+| Reuse framework architecture and avoid Registration changes                      | TC-LOG-001, TC-LOG-003 setup; recommended components             |
+| Avoid arbitrary waits and brittle locators                                       | All cases; verified accessible locators and web-first assertions |

@@ -12,5 +12,5 @@ snapshot/browser tools before recommending locators or recording validation
 messages. Reuse the repository's `BasePage`, `LocatorFactory`, Registration
 page/data conventions, fixtures, and reporting architecture. Mark any
 unobserved error copy or post-login behavior **Not Verified** rather than
-assuming it. Keep execution scoped to Chrome and wait for approval of the
+assuming it. Keep execution scoped to Chrome and Firefox and wait for approval of the
 resulting plan before test generation.

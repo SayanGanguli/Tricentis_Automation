@@ -139,7 +139,7 @@ Implement and maintain:
 - Environment-based configuration.
 - Browser configuration.
 - Parallel execution.
-- Chrome-only execution by default.
+- Chrome and Firefox execution.
 - Error handling.
 - Environment variable management.
 - Test isolation.
@@ -148,8 +148,7 @@ Reuse existing fixtures and configurations instead of creating duplicates.
 
 ### Browser Execution
 
-- Execute scenario tests using the configured Chromium project only, unless the approved task explicitly requires another browser.
-- Preserve the configured maximized Chrome window behavior.
+- Execute scenario tests using the configured Chrome and Firefox projects. Chrome means Playwright's Chromium engine unless branded Chrome is explicitly configured.
 - Use the repository Playwright configuration; do not create temporary configurations or override the viewport to work around configuration errors.
 
 ### G. Playwright MCP

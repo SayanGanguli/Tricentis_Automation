@@ -14,9 +14,29 @@ const priorities: Record<LogLevel, number> = {
 function configuredLevel(): LogLevel {
   const value = (process.env.LOG_LEVEL ?? 'info').toLowerCase();
   if (!logLevels.includes(value as LogLevel)) {
-    throw new Error(`Invalid LOG_LEVEL "${value}". Expected: ${logLevels.join(', ')}.`);
+    return 'info';
   }
   return value as LogLevel;
+}
+
+const sensitiveKey = /(password|passwd|secret|token|authorization|cookie|api[_-]?key)/i;
+
+function redact(value: unknown, key = ''): unknown {
+  if (sensitiveKey.test(key)) return '[REDACTED]';
+  if (typeof value === 'string') {
+    return value
+      .replace(/(password|passwd|secret|token|authorization)\s*[:=]\s*[^\s,;]+/gi, '$1=[REDACTED]')
+      .replace(/(Bearer\s+)[A-Za-z0-9._~+/=-]+/gi, '$1[REDACTED]');
+  }
+  if (Array.isArray(value)) return value.map((item) => redact(item));
+  if (typeof value === 'object' && value !== null) {
+    const result: Record<string, unknown> = {};
+    for (const [childKey, childValue] of Object.entries(value)) {
+      result[childKey] = redact(childValue, childKey);
+    }
+    return result;
+  }
+  return value;
 }
 
 export class StructuredLogger {
@@ -27,9 +47,13 @@ export class StructuredLogger {
     directory = resolve(process.cwd(), 'test-result', 'logs'),
     level = configuredLevel(),
   ) {
-    mkdirSync(directory, { recursive: true });
     this.filePath = resolve(directory, 'execution.log');
     this.threshold = priorities[level];
+    try {
+      mkdirSync(directory, { recursive: true });
+    } catch {
+      // Logging must not fail or alter the test execution.
+    }
   }
 
   debug(message: string, context: Record<string, unknown> = {}): void {
@@ -53,12 +77,17 @@ export class StructuredLogger {
       return;
     }
 
+    const safeContext = redact(context) as Record<string, unknown>;
     const entry = {
+      ...safeContext,
       timestamp: new Date().toISOString(),
       level,
-      message,
-      ...context,
+      message: redact(message) as string,
     };
-    appendFileSync(this.filePath, `${JSON.stringify(entry)}\n`, 'utf8');
+    try {
+      appendFileSync(this.filePath, `${JSON.stringify(entry)}\n`, 'utf8');
+    } catch {
+      // Logging must not fail or alter the test execution.
+    }
   }
 }

@@ -18,5 +18,5 @@
   auto-retrying Playwright assertions, and avoid fixed waits.
 - Use synthetic unique data for account creation. Preserve secrets in the
   ignored `.env`; keep documented non-secret defaults in `.env.example`.
-- The default and CI execution scope is Chrome only. Generated logs, reports,
+- The default and CI execution scope is Chrome and Firefox only. Generated logs, reports,
   screenshots, traces, and test artifacts belong under `test-result/`.

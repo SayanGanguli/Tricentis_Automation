@@ -28,9 +28,19 @@ export default defineConfig({
       name: 'Chrome',
       use: {
         ...devices['Desktop Chrome'],
+        browserName: 'chromium',
         viewport: null,
         deviceScaleFactor: undefined,
         launchOptions: { args: ['--start-maximized'] },
+      },
+    },
+    {
+      name: 'Firefox',
+      use: {
+        ...devices['Desktop Firefox'],
+        browserName: 'firefox',
+        viewport: null,
+        deviceScaleFactor: undefined,
       },
     },
   ],

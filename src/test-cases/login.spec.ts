@@ -1,5 +1,3 @@
-import { mkdir } from 'node:fs/promises';
-import { resolve } from 'node:path';
 import { expect, test } from '../framework/fixtures/custom.fixture.js';
 import { LoginPage } from '../framework/pages/login.page.js';
 import { RegistrationPage } from '../framework/pages/registration.page.js';
@@ -32,14 +30,11 @@ test(
 
     await expect(loginPage.logoutLink).toBeVisible();
 
-    const screenshotDirectory = resolve('test-result', 'screenshots');
-    await mkdir(screenshotDirectory, { recursive: true });
-    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-    const screenshotPath = resolve(
-      screenshotDirectory,
-      `SCN-LOG-001_TC-LOG-001_${testInfo.project.name}_${timestamp}.png`,
+    const screenshotPath = await loginPage.captureScreenshot(
+      'SCN-LOG-001',
+      'TC-LOG-001',
+      testInfo.project.name,
     );
-    await loginPage.captureScreenshot(screenshotPath);
     await testInfo.attach('successful-validation-screenshot', {
       path: screenshotPath,
       contentType: 'image/png',
