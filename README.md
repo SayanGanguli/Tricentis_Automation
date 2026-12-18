@@ -4,10 +4,10 @@
 
 ### Playwright Automation Framework
 
-**Reliable, traceable Chrome UI automation built with TypeScript and Playwright.**
+**Reliable, traceable Chrome and Firefox UI automation built with TypeScript and Playwright.**
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-Chrome_only-2EAD33?logo=playwright&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-Chrome%20%7C%20Firefox-2EAD33?logo=playwright&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=nodedotjs&logoColor=white)
 
 </div>
@@ -20,8 +20,8 @@
 | ---------------------- | ------------------------------------------------------------- |
 | **Application**        | [Tricentis Demo Web Shop](https://demowebshop.tricentis.com/) |
 | **Automation**         | Playwright Test · TypeScript · Page Object Model              |
-| **Browser**            | Chrome (Playwright Chromium)                                  |
-| **Current coverage**   | `SCN-REG-001` · Successful creation of a new user             |
+| **Browser**            | Chrome (Playwright Chromium) and Firefox                      |
+| **Coverage**           | Four login scenarios and one positive registration scenario   |
 | **Execution evidence** | `test-result/`                                                |
 
 This repository keeps the test scope intentionally focused: one approved
@@ -34,7 +34,7 @@ and structured execution evidence.
 .
 ├── .github/
 │   ├── agents/                 Planner · Generator · Implementor · Healer
-│   └── workflows/              Chrome CI workflow
+│   └── workflows/              Chrome and Firefox CI workflow
 ├── prompts/                    Scenario-specific agent instructions
 ├── src/
 │   ├── framework/
@@ -58,7 +58,7 @@ and structured execution evidence.
 | **Implementor** | Integrate the POM, fixtures, tests, logging, and reporting.               |
 | **Healer**      | Investigate preserved failures and make authorized, evidence-based fixes. |
 
-**Workflow:** Planner → Generator → Implementor → Chrome test execution →
+**Workflow:** Planner → Generator → Implementor → Chrome/Firefox test execution →
 Healer (if needed) → Revalidation. Execution summaries and reports are
 produced by the framework.
 
@@ -68,13 +68,13 @@ produced by the framework.
 
 - Node.js 22 or later
 - npm
-- Chrome browser binaries for Playwright
+- Chrome/Chromium and Firefox browser binaries for Playwright
 
 ### Install
 
 ```powershell
 npm ci
-npx playwright install chromium
+npx playwright install chromium firefox
 Copy-Item .env.example .env
 ```
 
@@ -87,13 +87,14 @@ test data, reports, or the example file.
 | Variable    | Default                             | Purpose                                                           |
 | ----------- | ----------------------------------- | ----------------------------------------------------------------- |
 | `BASE_URL`  | `https://demowebshop.tricentis.com` | Application base URL                                              |
-| `HEADLESS`  | `false`                             | Open a visible maximized Chrome window for local runs             |
+| `HEADLESS`  | `false`                             | Run headed browsers locally; Chrome is maximized where supported  |
 | `RETRIES`   | `1`                                 | Local retry count                                                 |
 | `WORKERS`   | `3`                                 | Local parallel worker count                                       |
 | `LOG_LEVEL` | `info`                              | Minimum structured log level: `debug`, `info`, `warn`, or `error` |
 
-Local runs open a visible maximized Chrome window. CI always runs headless.
-The configured Playwright project is Chrome only.
+Local runs can open visible browsers. CI always runs headless. The configured
+projects are `Chrome` and `Firefox`; Chrome uses Playwright's Chromium engine,
+not a separately branded Google Chrome binary.
 
 ## Page Object Model and test data
 
@@ -115,15 +116,17 @@ creation of a new user; no other scenarios are currently included.
 
 Run commands from the repository root:
 
-| Command                            | Action                                      |
-| ---------------------------------- | ------------------------------------------- |
-| `npm test`                         | Run the Chrome suite maximized              |
-| `npm run test:registration`        | Run tests tagged `@registration`            |
-| `npm run test:tag -- @SCN-REG-001` | Run tests matching a tag                    |
-| `npm run test:headed`              | Run Chrome with a visible maximized browser |
-| `npm run lint`                     | Run ESLint                                  |
-| `npm run typecheck`                | Run the strict TypeScript check             |
-| `npm run format:check`             | Check Prettier formatting                   |
+| Command                            | Action                                  |
+| ---------------------------------- | --------------------------------------- |
+| `npm test`                         | Run both Chrome and Firefox projects    |
+| `npm run test:login`               | Run login tests in both projects        |
+| `npm run test:registration`        | Run registration tests in both projects |
+| `npm run test:chrome`              | Run only the Chrome project             |
+| `npm run test:firefox`             | Run only the Firefox project            |
+| `npm run test:tag -- @SCN-REG-001` | Run tests matching a tag                |
+| `npm run lint`                     | Run ESLint                              |
+| `npm run typecheck`                | Run the strict TypeScript check         |
+| `npm run format:check`             | Check Prettier formatting               |
 
 ## Logs, reports, and screenshots
 
@@ -148,7 +151,7 @@ converted into passes.
 <details>
 <summary><strong>Playwright cannot find Chrome</strong></summary>
 
-Install the browser binaries with `npx playwright install chromium`.
+Install the browser binaries with `npx playwright install chromium firefox`.
 </details>
 
 <details>
@@ -176,6 +179,6 @@ Set `BASE_URL` in the ignored local `.env`. Do not commit environment secrets.
 
 <div align="center">
 
-**One browser · One approved scenario · Reproducible evidence**
+**Chrome + Firefox · Approved coverage · Reproducible evidence**
 
 </div>

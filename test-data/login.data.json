@@ -1,0 +1,7 @@
+{
+  "login": {
+    "invalidEmail": "not-an-email",
+    "incorrectPassword": "WrongTest123!",
+    "emailDomain": "example.com"
+  }
+}

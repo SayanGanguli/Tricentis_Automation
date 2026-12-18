@@ -44,7 +44,6 @@ Analyze the application and create detailed, scenario-wise test plans. Do not ge
 - Mark unverified information as **Not Verified** or **To Be Confirmed**.
 - Never assume behavior based on standard e-commerce practices.
 
-
 ### Scenario Details
 
 - **Scenario ID:**

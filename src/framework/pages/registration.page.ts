@@ -1,26 +1,12 @@
 import { randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { BasePage } from '../base/base.page.js';
 import { RegistrationPageLocators as locators } from '../helpers/locator.value.js';
+import { loadRegistrationData, type RegistrationData } from '../helpers/test-data.provider.js';
 
-export interface RegistrationData {
-  emailDomain: string;
-  firstName: string;
-  lastName: string;
-  password: string;
-  gender: 'Male' | 'Female';
-}
-
-interface RegistrationDataFile {
-  registration: RegistrationData;
-}
-
-const registrationData = JSON.parse(
-  readFileSync(new URL('../../../test-data/registration.data.json', import.meta.url), 'utf8'),
-) as RegistrationDataFile;
+export type { RegistrationData } from '../helpers/test-data.provider.js';
 
 export class RegistrationPage extends BasePage {
-  static readonly testData = registrationData.registration;
+  static readonly testData = loadRegistrationData();
 
   static uniqueEmail(): string {
     return `registration-${randomUUID()}@${RegistrationPage.testData.emailDomain}`;
@@ -54,9 +40,5 @@ export class RegistrationPage extends BasePage {
     await this.confirmPassword.fill(data.password);
     await (data.gender === 'Male' ? this.genderMale : this.genderFemale).check();
     await this.registerButton.click();
-  }
-
-  async captureScreenshot(path: string): Promise<void> {
-    await this.page.screenshot({ path, fullPage: true });
   }
 }
