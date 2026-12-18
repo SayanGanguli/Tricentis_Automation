@@ -41,10 +41,10 @@ and structured execution evidence.
 │   │   ├── base/               Shared BasePage
 │   │   ├── fixtures/           Typed Playwright fixtures
 │   │   ├── helpers/            Locator strategies
-│   │   ├── pages/              Registration page object
+│   │   ├── pages/              Login and Registration page objects
 │   │   └── util/               Structured logger and run reporter
 │   ├── test-cases/             Test definitions and assertions
-│   └── test-plans/             Approved scenario plan
+│   └── test-plans/             Approved login and registration plans
 ├── test-data/                  External JSON test data
 └── test-result/                Generated reports, logs, screenshots, artifacts
 ```
@@ -99,18 +99,39 @@ not a separately branded Google Chrome binary.
 ## Page Object Model and test data
 
 - Every page object extends [`BasePage`](src/framework/base/base.page.ts).
+- [`LoginPage`](src/framework/pages/login.page.ts) owns login navigation,
+  verified login locators, login submission, and unique unregistered-email
+  data generation.
 - [`RegistrationPage`](src/framework/pages/registration.page.ts) owns the
   verified registration locators and user actions.
 - [`custom.fixture.ts`](src/framework/fixtures/custom.fixture.ts) provides the
-  page object to tests.
-- [`registration.spec.ts`](src/test-cases/registration.spec.ts) contains
-  scenario assertions; assertions stay out of page objects.
+  `loginPage` and `registrationPage` fixtures to tests.
+- [`login.spec.ts`](src/test-cases/login.spec.ts) contains four login test
+  assertions; assertions stay out of page objects.
+- [`registration.spec.ts`](src/test-cases/registration.spec.ts) contains the
+  positive registration assertion.
+- [`login.data.json`](test-data/login.data.json) stores non-secret login
+  validation inputs and the synthetic-email domain.
 - [`registration.data.json`](test-data/registration.data.json) stores
   non-secret registration inputs. A unique synthetic email is generated for
   each run.
 
-The approved test is **SCN-REG-001 / TC-REG-001**. It verifies successful
-creation of a new user; no other scenarios are currently included.
+Approved coverage is documented in:
+
+- [`login-test-plan.md`](src/test-plans/login-test-plan.md): **SCN-LOG-001**,
+  with **TC-LOG-001** through **TC-LOG-004**.
+- [`registration-test-plan.md`](src/test-plans/registration-test-plan.md):
+  **SCN-REG-001 / TC-REG-001**, covering successful creation of a new user.
+
+The five existing test cases execute in both Chrome and Firefox:
+
+| Test Case  | Coverage                                           |
+| ---------- | -------------------------------------------------- |
+| TC-LOG-001 | Successful login with valid registered credentials |
+| TC-LOG-002 | Malformed email address                            |
+| TC-LOG-003 | Incorrect password for a registered account        |
+| TC-LOG-004 | Syntactically valid, unregistered email address    |
+| TC-REG-001 | Successful creation of a new user                  |
 
 ## Run and validate
 
@@ -121,6 +142,7 @@ Run commands from the repository root:
 | `npm test`                         | Run both Chrome and Firefox projects    |
 | `npm run test:login`               | Run login tests in both projects        |
 | `npm run test:registration`        | Run registration tests in both projects |
+| `npm run test:registration:chrome` | Run registration tests in Chrome only   |
 | `npm run test:chrome`              | Run only the Chrome project             |
 | `npm run test:firefox`             | Run only the Firefox project            |
 | `npm run test:tag -- @SCN-REG-001` | Run tests matching a tag                |

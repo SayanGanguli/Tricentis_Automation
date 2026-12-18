@@ -25,7 +25,7 @@ export class RegistrationPage extends BasePage {
 
   private getRegistrationLocator(name: keyof typeof locators) {
     const definition = locators[name];
-    return this.factory.getLocator(definition.strategy, definition.value, definition.options);
+    return this.factory.getLocator(definition);
   }
 
   async goto(): Promise<void> {

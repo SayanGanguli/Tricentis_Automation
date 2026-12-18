@@ -23,7 +23,7 @@ export class LoginPage extends BasePage {
 
   private getLoginLocator(name: keyof typeof locators) {
     const definition = locators[name];
-    return this.factory.getLocator(definition.strategy, definition.value, definition.options);
+    return this.factory.getLocator(definition);
   }
 
   async goto(): Promise<void> {

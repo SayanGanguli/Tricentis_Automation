@@ -5,9 +5,9 @@
 - **Scenario ID:** SCN-LOG-001
 - **Application:** Tricentis Demo Web Shop — `https://demowebshop.tricentis.com/login`
 - **Browser:** Chrome (Playwright Chromium) and Firefox, both configured projects.
-- **Framework:** `BasePage` exposes navigation and a `LocatorFactory`; locator definitions are maintained in `src/framework/helpers/locator.value.ts`. `RegistrationPage` reads `test-data/registration.data.json` and generates unique synthetic emails. The current fixture exposes `registrationPage`.
+- **Framework:** `BasePage` exposes navigation and screenshot capture; `LocatorFactory` resolves centralized locator definitions in `src/framework/helpers/locator.value.ts`. `LoginPage` and `RegistrationPage` extend `BasePage`, while the custom fixture exposes both page objects. `RegistrationPage` reads `test-data/registration.data.json` and generates unique synthetic emails.
 - **Assertions and reporting:** Assertions belong in test cases. The configured reporter records scenario/test-case tags and execution results under `test-result/`.
-- **Login page inspection:** A live page/HTML retrieval showed the page heading “Welcome, Please Sign In!”, a “Returning Customer” section, labeled Email and Password inputs, a “Remember me?” checkbox, “Forgot password?” link, and “Log in” submit control. This was not a Playwright accessibility snapshot.
+- **Login page inspection:** A live Playwright accessibility inspection verified the page heading “Welcome, Please Sign In!”, the “Returning Customer” section, labeled Email and Password inputs, and the “Log in” submit control. Additional controls observed include the “Remember me?” checkbox and “Forgot password?” link.
 - **Validation behavior:** Live Playwright MCP inspection verified the malformed-email message `Please enter a valid email address.`, the unregistered-email summary `Login was unsuccessful. Please correct the errors and try again.` with detail `No customer account found`, and the incorrect-password summary with detail `The credentials provided are incorrect`. The post-login URL is not assumed; authenticated state is represented by the visible `Log out` link.
 
 ## Common execution and data rules
@@ -15,7 +15,7 @@
 - Every test case is independently executable and may run in parallel.
 - For cases needing a registered account, create a fresh synthetic account in that test using the existing Registration page flow and data, then log out before testing login. Do not change Registration behavior. Generate a distinct email per case/run; never depend on an account left by another test.
 - Use `test-data/registration.data.json` for the synthetic account's registration values and password. Do not place real credentials in source or test data.
-- Add `test-data/login.data.json` for non-secret login inputs: a malformed email string, a wrong password distinct from the generated account password, and an email domain/value source for a unique syntactically valid but unregistered email. Generate unique email local parts at runtime. Do not store a valid user's email/password in this file.
+- `test-data/login.data.json` contains non-secret login inputs: a malformed email string, a wrong password distinct from the generated account password, and an email domain/value source for a unique syntactically valid but unregistered email. Unique email local parts are generated at runtime. No valid user's email or password is stored in this file.
 - Each test must carry `@login`, `@SCN-LOG-001`, and its unique `@TC-LOG-00N` tag.
 
 ## Positive scenario
@@ -92,7 +92,7 @@
 
 ## Test-data specification
 
-Add `test-data/login.data.json` with non-secret values for:
+`test-data/login.data.json` contains non-secret values for:
 
 - A malformed email input.
 - A wrong password that differs from the synthetic account's valid password.
@@ -100,13 +100,13 @@ Add `test-data/login.data.json` with non-secret values for:
 
 Reuse `test-data/registration.data.json` to create valid synthetic accounts for TC-LOG-001 and TC-LOG-003. Keep generated email addresses unique per test and do not hardcode any registered-user credentials.
 
-## Recommended implementation components
+## Implementation components
 
-- Add a `LoginPage` in `src/framework/pages/` extending `BasePage`, with navigation and login actions only.
-- Add Login locator definitions to `src/framework/helpers/locator.value.ts` using the existing `LocatorFactory` conventions. Before defining them, inspect the current Playwright accessibility snapshot and use verified accessible names/roles; static HTML inspection is not a substitute.
-- Extend `src/framework/fixtures/custom.fixture.ts` only as needed to expose `LoginPage`; reuse the existing `registrationPage` for account setup without changing its behavior.
-- Add the four tagged cases in `src/test-cases/login.spec.ts`; keep assertions in the test file and use retrying Playwright assertions.
-- Add the non-secret login input data described above in `test-data/login.data.json`.
+- Implemented: `LoginPage` in `src/framework/pages/` extends `BasePage` and provides navigation and login actions.
+- Implemented: Login locator definitions are maintained in `src/framework/helpers/locator.value.ts` using the existing `LocatorFactory` conventions and verified accessible names/roles.
+- Implemented: `src/framework/fixtures/custom.fixture.ts` exposes `loginPage` and reuses `registrationPage` for account setup without changing Registration behavior.
+- Implemented: The four tagged cases are in `src/test-cases/login.spec.ts`; assertions remain in the test file and use retrying Playwright assertions.
+- Implemented: Non-secret login inputs are in `test-data/login.data.json`.
 - Preserve Chrome and Firefox execution and the configured structured reporting/artifact locations.
 
 ## Requirement-to-test-case traceability
@@ -118,5 +118,5 @@ Reuse `test-data/registration.data.json` to create valid synthetic accounts for 
 | Login with an incorrect password                                                 | TC-LOG-003                                                       |
 | Login with an unregistered email address                                         | TC-LOG-004                                                       |
 | Independently executable cases, isolated test data, and no hardcoded credentials | TC-LOG-001–TC-LOG-004                                            |
-| Reuse framework architecture and avoid Registration changes                      | TC-LOG-001, TC-LOG-003 setup; recommended components             |
+| Reuse framework architecture and avoid Registration changes                      | TC-LOG-001, TC-LOG-003 setup; implemented framework components   |
 | Avoid arbitrary waits and brittle locators                                       | All cases; verified accessible locators and web-first assertions |

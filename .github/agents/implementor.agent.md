@@ -50,6 +50,7 @@ Build and maintain an enterprise-level Playwright + TypeScript automation framew
 Implement and maintain the following page object responsibilities wherever required by the application:
 
 - BasePage: Common browser interactions.
+- LoginPage: Login functionality.
 - RegistrationPage: Registration functionality.
 - Follow the same conventions and architecture as the existing page objects.
 

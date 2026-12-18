@@ -14,10 +14,13 @@ Analyze the application and create detailed, scenario-wise test plans. Do not ge
 
 ## Responsibilities
 
-- Follow all rules and restrictions mentioned in root AGENT.md and `.github/copilot-instructions.md
+- Follow all rules and restrictions mentioned in root `AGENTS.md` and `.github/copilot-instructions.md`.
 - Analyze the application and identify testable business scenarios.
-- Cover positive, negative, boundary, and validation scenarios.
-- Create independent test plans for each scenario and save them in `src/test-plans/`, using lowercase kebab-case names such as `login-test-plan.md` and `registration-test-plan.md`.
+- Cover positive, negative, boundary, and validation scenarios only when the request or approved scope explicitly includes them.
+- Use one functionality-specific plan per functionality:
+  - Login functionality: `src/test-plans/login-test-plan.md`, containing the approved four login test cases.
+  - Registration functionality: `src/test-plans/registration-test-plan.md`, containing the approved one registration test case.
+- Keep distinct functionality plans and distinct scenario prompts separate; do not merge functionalities or add unapproved coverage to an existing plan.
 - Create or update a scenario-specific Planner prompt in `prompts/planner/{scenario}.md` for every planning request. This is a required workflow artifact alongside the test plan.
 - Define preconditions, test steps, test data, and expected results.
 - Identify authentication and test-data isolation requirements.
